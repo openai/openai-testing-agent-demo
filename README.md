@@ -3,7 +3,7 @@
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](frontend/LICENSE)
 
 > [!WARNING]
-> **The setup below uses retired models.** For a current example, start with the [Computer Use Sample Apps](https://github.com/openai/openai-cua-sample-app#first-run).
+> **Do not run this demo unchanged.** The setup below uses retired models. For a current example, start with the [Computer Use Sample Apps](https://github.com/openai/openai-cua-sample-app#first-run).
 >
 > - [Browser control](cua-server/src/services/openai-cua-client.ts) uses `computer-use-preview`, which shut down July 23, 2026.
 > - [Test generation](cua-server/src/agents/test-case-agent.ts) uses `o3-mini`, which shut down October 23, 2026.

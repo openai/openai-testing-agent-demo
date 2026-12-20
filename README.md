@@ -2,6 +2,15 @@
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](frontend/LICENSE)
 
+> [!WARNING]
+> **Do not run this demo unchanged.** The setup below uses retired models. For a current example, start with the [Computer Use Sample Apps](https://github.com/openai/openai-cua-sample-app#first-run).
+>
+> - [Browser control](cua-server/src/services/openai-cua-client.ts) uses `computer-use-preview`, which shut down July 23, 2026.
+> - [Test generation](cua-server/src/agents/test-case-agent.ts) uses `o3-mini`, which shut down October 23, 2026.
+> - [Script review](cua-server/src/agents/test-script-review-agent.ts) uses `gpt-4o`, scheduled to shut down January 14, 2027.
+>
+> Check the [replacement models](https://developers.openai.com/api/docs/deprecations). Browser control also requires the [computer use migration](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#migration-from-computer-use-preview). Use the `computer` tool and check permission before each action in `actions[]`. Before running a suite, choose the models and try one harmless task in isolation with the same API key, organization and project.
+
 This monorepo demonstrates how you can use OpenAI's CUA model and [computer use tool](https://platform.openai.com/docs/guides/tools-computer-use) to automate frontend testing. It uses [Playwright](https://playwright.dev) to spin up a browser instance and navigate to the web app to be tested. The CUA model then follows the provided test case and executes actions on the interface until the test case is done.  
 
 The repo contains three applications that work together:
@@ -13,7 +22,7 @@ The repo contains three applications that work together:
 ![screenshot](./screenshot.jpg)
 
 > [!CAUTION]  
-> Computer use is in preview. Because the model is still in preview and may be susceptible to exploits and inadvertent mistakes, we discourage trusting it in authenticated environments or for high-stakes tasks.
+> This demo uses the retired computer use preview. Because the model may be susceptible to exploits and inadvertent mistakes, we discourage trusting it in authenticated environments or for high-stakes tasks.
 
 ## How to use
 

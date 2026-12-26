@@ -43,14 +43,21 @@ const StyleCardContainer: React.FC = () => {
   });
 
   // pagination
-  const { paginated, totalPages } = useMemo(() => {
+  const { paginated, totalPages, visiblePage } = useMemo(() => {
     const totalPages =
       filtered?.length > 0 ? Math.ceil(filtered.length / itemsPerPage) || 1 : 1;
-    const start = (currentPage - 1) * itemsPerPage;
+    const visiblePage = Math.min(currentPage, totalPages);
+    const start = (visiblePage - 1) * itemsPerPage;
     const paginated =
       filtered?.length > 0 ? filtered.slice(start, start + itemsPerPage) : [];
-    return { paginated, totalPages };
+    return { paginated, totalPages, visiblePage };
   }, [filtered, currentPage]);
+
+  // Correct stale page state when filters shrink the result set, so clearing
+  // a filter restores the visible page rather than the old out-of-range page.
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, totalPages));
+  }, [totalPages]);
 
   useEffect(() => {
     if (firstLoad) {
@@ -101,13 +108,15 @@ const StyleCardContainer: React.FC = () => {
       <div className="flex justify-center mt-8">
         <div className="flex items-center space-x-2">
           <PaginationPrevious
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            onClick={() =>
+              setCurrentPage((p) => Math.max(1, Math.min(p, totalPages) - 1))
+            }
           />
           <PaginationContent className="flex items-center space-x-2">
             {pageNums.map((n) => (
               <PaginationItem key={n}>
                 <PaginationLink
-                  isActive={n === currentPage}
+                  isActive={n === visiblePage}
                   onClick={() => setCurrentPage(n)}
                 >
                   {n}
